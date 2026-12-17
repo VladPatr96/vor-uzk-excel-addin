@@ -1,0 +1,149 @@
+Option Explicit
+
+Private WithEvents btnRefreshFolders As MSForms.CommandButton
+Private WithEvents btnImport As MSForms.CommandButton
+Private WithEvents btnAuditActive As MSForms.CommandButton
+Private WithEvents btnIntegrityAudit As MSForms.CommandButton
+Private WithEvents btnDeepAudit As MSForms.CommandButton
+Private WithEvents btnBulkUnits As MSForms.CommandButton
+Private WithEvents btnBulkNumFmt As MSForms.CommandButton
+Private WithEvents btnPdfReconcile As MSForms.CommandButton
+Private WithEvents btnPdfFolder As MSForms.CommandButton
+Private WithEvents btnFormat As MSForms.CommandButton
+Private WithEvents btnFonts As MSForms.CommandButton
+Private WithEvents btnTables As MSForms.CommandButton
+Private WithEvents btnExport As MSForms.CommandButton
+Private WithEvents btnClose As MSForms.CommandButton
+
+Private Sub UserForm_Initialize()
+    Dim y As Double
+    Me.Caption = "ВОР / УЗК — управление"
+    Me.Width = 390
+    Me.Height = 515
+    y = 8
+    Call AddLabel("ВОР / УЗК — управление загрузкой, аудитом, PDF и экспортом", y, True, 10)
+    y = y + 6
+    Call AddSection("— ЗАГРУЗКА И ПАРСИНГ —", y)
+    Set btnRefreshFolders = AddButton("1. Обновить список папок (Настройки)", y)
+    Set btnImport = AddButton("2. Загрузить отмеченные папки", y)
+    y = y + 4
+    Call AddSection("— АУДИТ И ИСПРАВЛЕНИЯ —", y)
+    Set btnAuditActive = AddButton("Аудит активного листа и рекомендации", y)
+    Set btnIntegrityAudit = AddButton("Общий отчёт целостности (все листы)", y)
+    Set btnDeepAudit = AddButton("Глубокая сверка сумм «Итого» (активный лист)", y)
+    Set btnBulkUnits = AddButton("Исправить м2 и коды расценок (все листы)", y)
+    Set btnBulkNumFmt = AddButton("Исправить формат чисел (1332,43) (все листы)", y)
+    y = y + 4
+    Call AddSection("— СВЕРКА С PDF И СКАНАМИ —", y)
+    Set btnPdfReconcile = AddButton("Сверить активный лист с PDF", y)
+    Set btnPdfFolder = AddButton("Настроить папку «Ревизии документов»", y)
+    y = y + 4
+    Call AddSection("— ОФОРМЛЕНИЕ И ЭКСПОРТ —", y)
+    Set btnFormat = AddButton("Оформить активный лист по эталону", y)
+    Set btnFonts = AddButton("Настроить шрифты и размеры листов", y)
+    Set btnTables = AddButton("Преобразовать листы в умные таблицы", y)
+    Set btnExport = AddButton("Экспортировать чистый файл .xlsx", y)
+    y = y + 6
+    Set btnClose = AddButton("Закрыть", y)
+    btnClose.Left = 262
+    btnClose.Width = 100
+End Sub
+
+Private Sub AddLabel(ByVal caption As String, ByRef y As Double, ByVal bold As Boolean, ByVal fontSize As Double)
+    Dim c As MSForms.Label
+    Set c = Me.Controls.Add("Forms.Label.1", "lbl" & CStr(Me.Controls.Count + 1), True)
+    c.Caption = caption
+    c.Left = 10
+    c.Top = y
+    c.Width = 360
+    c.Height = 18
+    c.Font.Size = fontSize
+    c.Font.Bold = bold
+    y = y + 22
+End Sub
+
+Private Sub AddSection(ByVal caption As String, ByRef y As Double)
+    Call AddLabel(caption, y, True, 9)
+End Sub
+
+Private Function AddButton(ByVal caption As String, ByRef y As Double) As MSForms.CommandButton
+    Dim c As MSForms.CommandButton
+    Set c = Me.Controls.Add("Forms.CommandButton.1", "btn" & CStr(Me.Controls.Count + 1), True)
+    c.Caption = caption
+    c.Left = 10
+    c.Top = y
+    c.Width = 352
+    c.Height = 21
+    c.Font.Size = 9
+    y = y + 24
+    Set AddButton = c
+End Function
+
+Private Sub btnRefreshFolders_Click()
+    Me.Hide
+    RefreshFoldersSettingsMacro
+End Sub
+
+Private Sub btnImport_Click()
+    Me.Hide
+    RunImportCheckedFoldersMacro
+End Sub
+
+Private Sub btnAuditActive_Click()
+    Me.Hide
+    AuditActiveSheetInteractiveMacro
+End Sub
+
+Private Sub btnIntegrityAudit_Click()
+    Me.Hide
+    RunIntegrityAuditAllSheetsMacro
+End Sub
+
+Private Sub btnDeepAudit_Click()
+    Me.Hide
+    RunDeepTotalsAuditActiveSheetMacro
+End Sub
+
+Private Sub btnBulkUnits_Click()
+    Me.Hide
+    ApplyBulkUnitsAndRateCodesFixMacro
+End Sub
+
+Private Sub btnBulkNumFmt_Click()
+    Me.Hide
+    ApplyBulkNumberFormatFixMacro
+End Sub
+
+Private Sub btnPdfReconcile_Click()
+    Me.Hide
+    RunPdfReconcileActiveSheetMacro
+End Sub
+
+Private Sub btnPdfFolder_Click()
+    Me.Hide
+    ConfigurePdfRevisionsFolderMacro
+End Sub
+
+Private Sub btnFormat_Click()
+    Me.Hide
+    FormatActiveSheetAsBoqMacro
+End Sub
+
+Private Sub btnFonts_Click()
+    Me.Hide
+    ExportSettingsMacro
+End Sub
+
+Private Sub btnTables_Click()
+    Me.Hide
+    ConvertAllSheetsToSmartTablesMacro
+End Sub
+
+Private Sub btnExport_Click()
+    Me.Hide
+    ExportCleanBoqToXlsxMacro
+End Sub
+
+Private Sub btnClose_Click()
+    Unload Me
+End Sub

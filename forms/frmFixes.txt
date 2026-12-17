@@ -1,0 +1,91 @@
+Option Explicit
+
+Private WithEvents lstRecs As MSForms.ListBox
+Private WithEvents btnApply As MSForms.CommandButton
+Private WithEvents btnClose As MSForms.CommandButton
+Private mRecs As Collection
+Private mIds() As String
+Private mCount As Long
+
+Private Sub UserForm_Initialize()
+    Dim lblInfo As MSForms.Label
+    Dim c As MSForms.Label
+    Dim i As Long, rec As Object, manualCount As Long, info As String
+    Dim count As Long, title As String
+
+    Me.Caption = "Аудит и рекомендации ВОР"
+    Me.Width = 410
+    Me.Height = 430
+
+    Set lblInfo = Me.Controls.Add("Forms.Label.1", "lblInfo", True)
+    lblInfo.Left = 10: lblInfo.Top = 8: lblInfo.Width = 385: lblInfo.Height = 58
+    lblInfo.Font.Size = 9: lblInfo.Font.Bold = True: lblInfo.WordWrap = True
+
+    Set lstRecs = Me.Controls.Add("Forms.ListBox.1", "lstRecs", True)
+    lstRecs.Left = 10: lstRecs.Top = 74: lstRecs.Width = 385: lstRecs.Height = 250
+    lstRecs.Font.Size = 9
+    lstRecs.MultiSelect = 1
+    lstRecs.ListStyle = 1
+
+    Set btnApply = Me.Controls.Add("Forms.CommandButton.1", "btnApply", True)
+    btnApply.Left = 10: btnApply.Top = 334: btnApply.Width = 220: btnApply.Height = 26
+    btnApply.Caption = "Применить выбранные исправления"
+    btnApply.Font.Size = 9
+
+    Set btnClose = Me.Controls.Add("Forms.CommandButton.1", "btnClose", True)
+    btnClose.Left = 240: btnClose.Top = 334: btnClose.Width = 155: btnClose.Height = 26
+    btnClose.Caption = "Закрыть"
+    btnClose.Font.Size = 9
+
+    Set c = Me.Controls.Add("Forms.Label.1", "lblHint", True)
+    c.Left = 10: c.Top = 368: c.Width = 385: c.Height = 30
+    c.Font.Size = 8: c.WordWrap = True
+    c.Caption = "Отметьте галочками нужные автоисправления и нажмите кнопку. Подробные замечания — на листе Проверка_ВОР."
+
+    Set mRecs = gFixRecs
+    mCount = 0
+    If Not mRecs Is Nothing Then
+        ReDim mIds(0 To mRecs.Count)
+        For i = 1 To mRecs.Count
+            Set rec = mRecs(i)
+            If CBool(rec("autoFixable")) Then
+                count = CLng(rec("count"))
+                title = "[" & CStr(count) & "] " & CStr(rec("title"))
+                lstRecs.AddItem title
+                mIds(mCount) = CStr(rec("id"))
+                mCount = mCount + 1
+                If CBool(rec("defaultChecked")) Then lstRecs.Selected(lstRecs.ListCount - 1) = True
+            Else
+                manualCount = manualCount + 1
+            End If
+        Next i
+    End If
+    If Len(gLastAuditSummary) > 0 Then
+        info = gLastAuditSummary
+    Else
+        info = "Аудит листа «" & gLastAuditSheetName & "»"
+    End If
+    If manualCount > 0 Then info = info & vbCrLf & "Ручных замечаний: " & CStr(manualCount)
+    lblInfo.Caption = info
+End Sub
+
+Private Sub btnApply_Click()
+    Dim ids As New Collection, i As Long, cnt As Long
+    For i = 0 To lstRecs.ListCount - 1
+        If lstRecs.Selected(i) Then
+            ids.Add mIds(i)
+            cnt = cnt + 1
+        End If
+    Next i
+    If cnt = 0 Then
+        MsgBox "Не выбрано ни одной рекомендации.", vbInformation, "ВОР / УЗК"
+        Exit Sub
+    End If
+    Me.Hide
+    RunFixesFromForm ids
+    Unload Me
+End Sub
+
+Private Sub btnClose_Click()
+    Unload Me
+End Sub

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="tabVorUzk" label="ВОР / УЗК">
+        <group id="grpPanel" label="Панель">
+          <button id="btnOpenPanel" label="Панель управления" onAction="Ribbon_OpenPanel" screentip="Открыть панель управления ВОР / УЗК" supertip="Все операции: загрузка, аудит, PDF-сверка, оформление и экспорт." />
+        </group>
+        <group id="grpImport" label="Загрузка">
+          <button id="btnRefreshFolders" label="Обновить папки" onAction="Ribbon_RefreshFolders" screentip="Обновить список папок на листе «Настройки»" />
+          <button id="btnImport" label="Загрузить отмеченные" onAction="Ribbon_Import" screentip="Загрузить и разобрать .xlsx из отмеченных папок" />
+        </group>
+        <group id="grpAudit" label="Аудит и исправления">
+          <button id="btnAuditActive" label="Аудит листа" onAction="Ribbon_AuditActive" screentip="Аудит активного листа и рекомендации" />
+          <button id="btnIntegrityAudit" label="Целостность" onAction="Ribbon_IntegrityAudit" screentip="Общий отчёт целостности по всем листам" />
+          <button id="btnDeepAudit" label="Сверка «Итого»" onAction="Ribbon_DeepAudit" screentip="Глубокая сверка сумм с исходными .xlsx" />
+          <button id="btnBulkUnits" label="м2 и коды" onAction="Ribbon_BulkUnits" screentip="Исправить м2, м3 и коды расценок на всех листах" />
+          <button id="btnBulkNumFmt" label="Формат чисел" onAction="Ribbon_BulkNumFmt" screentip="Привести формат чисел к виду 1332 / 1332,43" />
+        </group>
+        <group id="grpPdf" label="PDF и сканы">
+          <button id="btnPdfReconcile" label="Сверка с PDF" onAction="Ribbon_PdfReconcile" screentip="Сверить активный лист с PDF/сканом (OCR)" />
+          <button id="btnPdfFolder" label="Папка PDF" onAction="Ribbon_PdfFolder" screentip="Настроить папку «Ревизии документов»" />
+        </group>
+        <group id="grpExport" label="Оформление и экспорт">
+          <button id="btnFormat" label="Оформить лист" onAction="Ribbon_FormatSheet" screentip="Оформить активный лист по эталону" />
+          <button id="btnFonts" label="Шрифты" onAction="Ribbon_ExportSettings" screentip="Настроить шрифты и размеры листов" />
+          <button id="btnTables" label="Умные таблицы" onAction="Ribbon_ConvertTables" screentip="Преобразовать листы в умные таблицы" />
+          <button id="btnExportXlsx" label="Экспорт .xlsx" onAction="Ribbon_ExportXlsx" screentip="Экспортировать чистый файл .xlsx" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
